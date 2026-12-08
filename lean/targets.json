@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-091535-243C-HannaA391810NextPrimeZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers \\(n\\ge1\\) and \\(k\\ge0\\), define the signed Laurent coefficient at zero by\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\\]\nRow \\(n\\) consists of the entries with \\(0\\le k\\le B_n\\), where \\(B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2\\). For each \\(n\\ge5\\), let \\(q\\) be the next prime after \\(n\\), so that \\(q\\) is prime, \\(q>n\\), and no prime \\(p\\) satisfies \\(n<p<q\\). Does \\(T(n,q)=0\\) hold for every such \\(n\\) and \\(q\\)?",
+          "title": "Hanna’s next-prime coefficient zero in OEIS A391810, Comment (C.11)",
+          "value": "The identity gives a zero at a prescribed column in every row \\(n\\ge5\\). Together with nonvanishing of every earlier column it would locate the first zero exactly."
+        },
+        "zh": {
+          "statement": "对整数 \\(n\\ge1\\) 和 \\(k\\ge0\\)，用零点处的形式 Laurent 展开定义带符号系数\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\\]\n第 \\(n\\) 行由 \\(0\\le k\\le B_n\\) 的各项组成，其中 \\(B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2\\)。对每个 \\(n\\ge5\\)，令 \\(q\\) 为紧接 \\(n\\) 之后的素数，即 \\(q\\) 是素数、\\(q>n\\)，且没有素数 \\(p\\) 满足 \\(n<p<q\\)。对所有这样的 \\(n\\) 和 \\(q\\)，是否有 \\(T(n,q)=0\\)？",
+          "title": "Hanna 的 OEIS A391810 评论 (C.11) 中下一素数处的系数零值",
+          "value": "这条等式给出每行 \\(n\\ge5\\) 的一个指定零项。若此前各列均非零，就能精确定位首个零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.11), the equality before “the first zero in row n”. NAME, the row-range COMMENT, and FORMULA (1) give the signed coefficient and inclusive row bound.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the equality in OEIS A391810. Haobo Ma and Wenlin Zhang proved it for every positive row and every larger prime in Corollary 4 of their version 4 note. The Lean proof uses the signed divisor identity from the fixed TrureTuring module HannaLaurentDivisorFormula.",
+        "revision": "e6917b4b86572145e36c9d8140402eaf8b7ef975",
+        "sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516"
+      },
+      "state": "preparing",
+      "target_digest": "f24413b3afb833be69a4be23d0ed4dae28ed49c07d4b241efb26147485d069a6"
+    }
+  }
 }
