@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\[S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\\]",
+      "id": "laurent-coefficient",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(n\\ge5\\), let \\(q\\) be the next prime after \\(n\\), so that \\(q\\) is prime, \\(q>n\\), and no prime \\(p\\) satisfies \\(n<p<q\\). Does \\(T(n,q)=0\\) hold for every such \\(n\\) and \\(q\\)?",
+      "id": "next-prime-zero",
+      "lean_fragment": "∀ n q : ℕ, 5 ≤ n → Nat.Prime q → n < q →\n    (∀ p : ℕ, n < p → p < q → ¬ Nat.Prime p) → T n q = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6917b4b86572145e36c9d8140402eaf8b7ef975",
+  "reading": {
+    "en": {
+      "contribution": "Identify the exact coefficient selected by the least prime above the row index under the original Laurent expansion.",
+      "credit": "Paul D. Hanna posed the equality in OEIS revision 22 on 22 December 2025. Haobo Ma and Wenlin Zhang prove the larger-prime result in Corollary 4 of their version 4 note.",
+      "motivation": "Find a prescribed zero in each signed Laurent row of A391810 from row 5 onward.",
+      "statement": "For integers \\(n\\ge1\\) and \\(k\\ge0\\), define the signed Laurent coefficient at zero by\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\\]\nRow \\(n\\) consists of the entries with \\(0\\le k\\le B_n\\), where \\(B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2\\). For each \\(n\\ge5\\), let \\(q\\) be the next prime after \\(n\\), so that \\(q\\) is prime, \\(q>n\\), and no prime \\(p\\) satisfies \\(n<p<q\\). Does \\(T(n,q)=0\\) hold for every such \\(n\\) and \\(q\\)?",
+      "title": "Hanna’s next-prime coefficient zero in OEIS A391810, Comment (C.11)"
+    },
+    "zh": {
+      "contribution": "保留原文的双边 Laurent 展开和带符号系数，并刻画严格大于行下标的最小素数。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 22 日在 OEIS 第 22 版提出该等式。Haobo Ma 与 Wenlin Zhang 在第 4 版论文的推论 4 中证明了任意更大素数处的零值。",
+      "motivation": "确定 OEIS A391810 从第 5 行开始的每一行在下一素数下标处的系数。",
+      "statement": "对整数 \\(n\\ge1\\) 和 \\(k\\ge0\\)，用零点处的形式 Laurent 展开定义带符号系数\n\\[S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).\\]\n第 \\(n\\) 行由 \\(0\\le k\\le B_n\\) 的各项组成，其中 \\(B_n=\\left\\lfloor\\frac{n+1}{2}\\right\\rfloor^2\\)。对每个 \\(n\\ge5\\)，令 \\(q\\) 为紧接 \\(n\\) 之后的素数，即 \\(q\\) 是素数、\\(q>n\\)，且没有素数 \\(p\\) 满足 \\(n<p<q\\)。对所有这样的 \\(n\\) 和 \\(q\\)，是否有 \\(T(n,q)=0\\)？",
+      "title": "Hanna 的 OEIS A391810 评论 (C.11) 中下一素数处的系数零值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091535-243C-HannaA391810NextPrimeZero",
+  "review_scope": {
+    "boundary_cases": "For n=5 and n=6 the next prime is 7 and the row endpoint is 9. For n≥7 set m=floor((n+1)/2). Bertrand’s postulate and minimality give q≤2n≤4m≤m², so the selected column is in the published row.",
+    "correspondence": {
+      "conclusion": "The rational coefficient T(n,q) of x^(-q) is zero.",
+      "correspondence": "The all-integer finite coefficient sum equals the coefficient of the formally summable original Laurent family. The least-prime predicate selects exactly the original column for each row.",
+      "definitions": "The monomial is x^j in the rational formal Laurent field. The integer exponent uses field inverses when negative. Coefficient −k is taken termwise and summed over all integers j.",
+      "hypotheses": "The original row cutoff is n≥5. Primality of q, n<q and the absence of a prime strictly between n and q characterize prime(pi(n)+1).",
+      "reviewer": "site-review-E1BHOj9lfBKBcRNuZoJQFP71gfPJmw3HcMxO3e1PKFI",
+      "scope": "The first equality of Comment (C.11) is the frozen question. The companion first-zero question also asks for nonvanishing of every earlier coefficient and has its own problem record.",
+      "source_statement": "OEIS A391810 revision 39, Comment (C.11), the equality T(n, prime(pi(n)+1)) = 0 for n ≥ 5, with the definition in Formula (1)."
+    },
+    "dependencies": "The target imports the Mathlib Laurent-series, Hahn-summability and natural-primality definitions. The fixed TrureTuring coefficient bridge identifies its finitely supported coefficient sum with the formal Laurent coefficient. Ma and Zhang’s Corollary 4 uses the filtered signed binomial divisor sum.",
+    "domains": "Natural row and column indices, integer summation index and integer powers, rational Laurent coefficients.",
+    "nonvacuity": "Bertrand’s postulate supplies a prime above every n≥5. The least such prime exists by well-ordering and uniquely satisfies the Lean hypotheses.",
+    "preparer": "site-publication-e6917b4b86572145e36c9d8140402eaf8b7ef975",
+    "reviewer": "site-review-E1BHOj9lfBKBcRNuZoJQFP71gfPJmw3HcMxO3e1PKFI",
+    "source_sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516",
+    "target_digest": "f24413b3afb833be69a4be23d0ed4dae28ed49c07d4b241efb26147485d069a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, revision 39 (3 February 2026), COMMENT (C.11), the equality before “the first zero in row n”. NAME, the row-range COMMENT, and FORMULA (1) give the signed coefficient and inclusive row bound.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the equality in OEIS A391810. Haobo Ma and Wenlin Zhang proved it for every positive row and every larger prime in Corollary 4 of their version 4 note. The Lean proof uses the signed divisor identity from the fixed TrureTuring module HannaLaurentDivisorFormula.",
+    "revision": "e6917b4b86572145e36c9d8140402eaf8b7ef975",
+    "sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516"
+  },
+  "source_digest": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516",
+  "sources": {
+    "README.md": {
+      "sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\nimport Mathlib.Data.Nat.Prime.Basic\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  let T (n k : ℕ) : ℚ :=\n    ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n  ∀ n q : ℕ, 5 ≤ n → Nat.Prime q → n < q →\n    (∀ p : ℕ, n < p → p < q → ¬ Nat.Prime p) → T n q = 0\n",
+    "state": "preparing",
+    "target_digest": "f24413b3afb833be69a4be23d0ed4dae28ed49c07d4b241efb26147485d069a6"
+  },
+  "target_id": "proposition"
+}

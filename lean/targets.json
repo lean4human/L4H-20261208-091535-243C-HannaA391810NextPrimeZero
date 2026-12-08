@@ -24,6 +24,30 @@
           "value": "这条等式给出每行 \\(n\\ge5\\) 的一个指定零项。若此前各列均非零，就能精确定位首个零。"
         }
       },
+      "review": {
+        "boundary_cases": "For n=5 and n=6 the next prime is 7 and the row endpoint is 9. For n≥7 set m=floor((n+1)/2). Bertrand’s postulate and minimality give q≤2n≤4m≤m², so the selected column is in the published row.",
+        "correspondence": {
+          "conclusion": "The rational coefficient T(n,q) of x^(-q) is zero.",
+          "correspondence": "The all-integer finite coefficient sum equals the coefficient of the formally summable original Laurent family. The least-prime predicate selects exactly the original column for each row.",
+          "definitions": "The monomial is x^j in the rational formal Laurent field. The integer exponent uses field inverses when negative. Coefficient −k is taken termwise and summed over all integers j.",
+          "hypotheses": "The original row cutoff is n≥5. Primality of q, n<q and the absence of a prime strictly between n and q characterize prime(pi(n)+1).",
+          "reviewer": "site-review-E1BHOj9lfBKBcRNuZoJQFP71gfPJmw3HcMxO3e1PKFI",
+          "scope": "The first equality of Comment (C.11) is the frozen question. The companion first-zero question also asks for nonvanishing of every earlier coefficient and has its own problem record.",
+          "source_statement": "OEIS A391810 revision 39, Comment (C.11), the equality T(n, prime(pi(n)+1)) = 0 for n ≥ 5, with the definition in Formula (1)."
+        },
+        "dependencies": "The target imports the Mathlib Laurent-series, Hahn-summability and natural-primality definitions. The fixed TrureTuring coefficient bridge identifies its finitely supported coefficient sum with the formal Laurent coefficient. Ma and Zhang’s Corollary 4 uses the filtered signed binomial divisor sum.",
+        "domains": "Natural row and column indices, integer summation index and integer powers, rational Laurent coefficients.",
+        "evidence": {
+          "audit_sha256": "8ad12383ba11c0987af81e3e5cdeb169eb28474d22c2c155c68fafa988fba2fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f89f27e0ba2ec92fe8a5b7732e593fb463b7705a75aaf0b9c48c7b890c69bd9"
+        },
+        "nonvacuity": "Bertrand’s postulate supplies a prime above every n≥5. The least such prime exists by well-ordering and uniquely satisfies the Lean hypotheses.",
+        "preparer": "site-publication-e6917b4b86572145e36c9d8140402eaf8b7ef975",
+        "reviewer": "site-review-E1BHOj9lfBKBcRNuZoJQFP71gfPJmw3HcMxO3e1PKFI",
+        "source_sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516",
+        "target_digest": "f24413b3afb833be69a4be23d0ed4dae28ed49c07d4b241efb26147485d069a6"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "e6917b4b86572145e36c9d8140402eaf8b7ef975",
         "sha256": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f24413b3afb833be69a4be23d0ed4dae28ed49c07d4b241efb26147485d069a6"
     }
   }

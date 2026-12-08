@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=−(n+1) the summand has constant part −1. At j<−(n+1) and at j>0 the least exponent is positive. The original coefficient at k=0 is included.",
+      "clause": "laurent-coefficient",
+      "conclusion": "The finite coefficient sum computes the original signed T(n,k).",
+      "definitions": "HahnSeries.single j 1 is x^j. The series power has the signed exponent n+j. Its contribution is the coefficient at −k.",
+      "dependencies": "Mathlib rational Laurent series and Hahn summation. Lemma 1 of Ma and Zhang’s note and the fixed HannaLaurentRowSums.series_coefficient give the coefficient bridge.",
+      "hypotheses": "Positive n ensures the j=0 summand is zero and the Laurent family is summable.",
+      "nonvacuity": "The least exponents have a uniform lower bound and tend to positive infinity at both ends of the summation index. Each coefficient therefore has finite support.",
+      "quantifiers": "The finitary sum ranges over every integer j at fixed natural n and k. The target uses only rows n≥5.",
+      "scope_and_credit": "The Laurent definition and inclusive row endpoint come from Paul D. Hanna’s A391810, NAME, COMMENTS and Formula (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=5 and n=6 the next prime is 7 and the row endpoint is 9. For n≥7 set m=floor((n+1)/2). Bertrand’s postulate and minimality give q≤2n≤4m≤m², so the selected column is in the published row.",
+      "clause": "next-prime-zero",
+      "conclusion": "T(n,q)=0 with the coefficient convention in the preceding clause.",
+      "definitions": "The next prime is defined by primality, strict inequality above the row index and minimality among such primes.",
+      "dependencies": "The target imports the Mathlib Laurent-series, Hahn-summability and natural-primality definitions. The fixed TrureTuring coefficient bridge identifies its finitely supported coefficient sum with the formal Laurent coefficient. Ma and Zhang’s Corollary 4 uses the filtered signed binomial divisor sum.",
+      "hypotheses": "5≤n, Nat.Prime q, n<q and no prime strictly between n and q.",
+      "nonvacuity": "Bertrand’s postulate supplies a prime above every n≥5. The least such prime exists by well-ordering and uniquely satisfies the Lean hypotheses.",
+      "quantifiers": "For every natural n and q satisfying the hypotheses. Uniqueness of the qualifying q reduces this to the one column selected by the source for each n.",
+      "scope_and_credit": "The first equality of Comment (C.11) is the frozen question. The companion first-zero question also asks for nonvanishing of every earlier coefficient and has its own problem record. Paul D. Hanna proposed the equality. Corollary 4 by Haobo Ma and Wenlin Zhang proves it for any prime larger than any positive row index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f89f27e0ba2ec92fe8a5b7732e593fb463b7705a75aaf0b9c48c7b890c69bd9",
+  "repository": "lean4human/L4H-20261208-091535-243C-HannaA391810NextPrimeZero",
+  "reviewer_operation": "site-review-E1BHOj9lfBKBcRNuZoJQFP71gfPJmw3HcMxO3e1PKFI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two audited clauses account for the complete frozen question. The first matches the signed coefficient in the NAME and Formula (1) of A391810. The second gives the entire first equality of Comment (C.11) at the original row threshold. The inclusive row bound always contains the selected column. The first equality of Comment (C.11) is the frozen question. The companion first-zero question also asks for nonvanishing of every earlier coefficient and has its own problem record.",
+  "source_digest": "0fd19a77de82d0bac79ae291b7923f786a4da09ef725ee506f7c0ff7e860f516",
+  "target_id": "proposition"
+}
